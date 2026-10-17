@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 1000" role="img" aria-labelledby="title desc">
+ <title id="title">Hikari Studio — signature logo directions</title>
+ <desc id="desc">Three distinct handwritten signature directions inspired by Hikari, light, and a personal maker's mark.</desc>
+ <defs>
+  <linearGradient id="paper" x2="0" y2="1"><stop stop-color="#faf9f5"/><stop offset="1" stop-color="#efeee8"/></linearGradient>
+  <filter id="shadow" x="-20%" y="-20%" width="140%" height="160%"><feDropShadow dx="0" dy="10" stdDeviation="14" flood-color="#1c1b18" flood-opacity=".08"/></filter>
+ </defs>
+ <rect width="1500" height="1000" rx="36" fill="url(#paper)"/>
+ <text x="80" y="86" font-family="Arial,sans-serif" font-size="18" letter-spacing="5" fill="#77766f">HIKARI STUDIO · PERSONAL SIGNATURE STUDY</text>
+ <text x="80" y="130" font-family="Arial,sans-serif" font-size="15" letter-spacing="1.2" fill="#99978f">Three different ways to make the name feel unmistakably yours</text>
+ <g filter="url(#shadow)">
+  <rect x="70" y="175" width="1360" height="235" rx="24" fill="#fffefa"/>
+  <rect x="70" y="435" width="1360" height="235" rx="24" fill="#fffefa"/>
+  <rect x="70" y="695" width="1360" height="235" rx="24" fill="#fffefa"/>
+ </g>
+ <!-- 01: relaxed, continuous pen stroke; light is a small terminal glint -->
+ <text x="105" y="218" font-family="Arial,sans-serif" font-size="13" font-weight="700" letter-spacing="2.5" fill="#aaa79d">01 / THE QUICK SIGN-OFF</text>
+ <g fill="none" stroke="#20201e" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M116 332 C130 292 141 263 151 255 C158 250 159 269 156 291 C153 312 149 330 151 336 C154 342 166 318 177 293 C183 279 185 280 183 299 C181 319 181 339 188 340 C197 342 207 316 217 297 C223 285 225 294 222 312 C219 332 221 340 229 337 C238 334 248 314 255 302 C261 292 264 291 263 307 C261 327 263 338 271 337 C279 336 290 316 297 304 C304 292 306 296 302 313 C297 334 304 339 314 333 C326 326 336 310 343 296 C347 288 350 294 346 310 C341 331 346 337 355 331 C366 325 376 308 384 294 C390 282 393 287 390 304 C386 328 392 337 401 332 C414 325 426 304 433 289 C439 276 443 283 438 305 C433 328 439 334 449 325 C461 315 467 293 472 277 C476 264 483 269 483 283 C483 300 474 332 466 349 C458 367 448 373 443 368 C439 364 443 355 454 349 C469 341 486 346 499 350 C512 354 524 354 538 345"/>
+  <path d="M512 287 l12 -12 m-3 20 13 -3" stroke="#cf9c38" stroke-width="3.5"/>
+ </g>
+ <text x="590" y="307" font-family="Arial,sans-serif" font-size="14" letter-spacing="3.5" fill="#77766f">STUDIO</text>
+ <text x="590" y="338" font-family="Arial,sans-serif" font-size="12" letter-spacing="1" fill="#aaa79d">Loose, warm, like signing a note to a client.</text>
+ <!-- 02: elegant custom-script rhythm; rising initial feels crafted -->
+ <text x="105" y="478" font-family="Arial,sans-serif" font-size="13" font-weight="700" letter-spacing="2.5" fill="#aaa79d">02 / THE MAKER’S SIGNATURE</text>
+ <g fill="none" stroke="#20201e" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M115 612 C128 563 143 519 153 517 C161 515 155 566 147 600 C142 622 144 635 153 633 C167 630 181 595 190 575 C197 560 201 567 197 588 C192 615 194 634 203 635 C215 636 228 603 237 582 C244 566 249 571 245 594 C241 615 242 630 251 630 C261 630 273 609 280 589 C287 568 291 576 286 598 C282 618 285 628 294 626 C304 624 317 600 324 580 C331 560 336 568 331 592 C327 612 330 624 340 621 C351 617 361 590 367 570 C373 551 380 557 375 582 C371 603 373 614 382 610 C393 605 403 577 409 556 C415 535 421 542 416 571 C412 593 414 604 424 600 C436 595 446 574 453 557 C460 541 465 547 461 570 C457 591 460 601 469 596 C480 589 487 569 492 550 C497 530 504 538 500 564 C497 583 500 590 510 586 C521 581 531 563 537 545 C543 529 549 536 544 560 C540 578 544 586 553 582 C564 577 573 560 581 542 C589 524 594 532 589 554 C585 572 590 578 600 574 C612 569 623 552 632 537 C640 523 645 531 640 551 C635 569 639 575 650 569 C662 563 672 549 682 534"/>
+  <path d="M679 523 C686 511 692 500 699 490 M692 515 l18 2" stroke="#cf9c38" stroke-width="3.5"/>
+ </g>
+ <text x="755" y="587" font-family="Georgia,serif" font-size="20" letter-spacing="4" fill="#77766f">H I K A R I</text>
+ <text x="755" y="619" font-family="Arial,sans-serif" font-size="12" letter-spacing="1" fill="#aaa79d">More composed, still human; a crafted personal mark.</text>
+ <!-- 03: bold marker with underline gesture that turns into a light streak -->
+ <text x="105" y="738" font-family="Arial,sans-serif" font-size="13" font-weight="700" letter-spacing="2.5" fill="#aaa79d">03 / THE BOLD FOUNDER’S MARK</text>
+ <g fill="none" stroke="#20201e" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M115 861 C132 812 153 781 161 786 C170 791 143 858 150 866 C155 872 178 831 191 811 C198 800 198 814 192 838 C187 860 190 872 201 867 C214 861 229 831 237 813 C244 797 248 804 243 829 C237 857 241 867 253 862 C265 857 277 832 284 815 C291 798 296 806 291 830 C286 854 289 862 300 856 C312 850 323 825 330 807 C337 790 342 799 337 824 C332 847 336 853 347 847 C359 840 368 818 376 800 C384 782 389 791 383 817 C378 839 383 845 394 838 C407 830 418 807 426 788 C434 769 439 779 432 806 C426 831 432 837 443 829 C456 820 466 798 475 779 C484 759 490 769 482 798 C475 823 482 829 494 820 C507 810 517 788 526 770 C535 751 541 762 532 791 C526 812 533 819 546 810"/>
+ </g>
+ <path d="M150 884 C286 898 440 882 550 848 C585 837 611 825 636 807" fill="none" stroke="#cf9c38" stroke-width="4" stroke-linecap="round"/>
+ <path d="M629 803 l15 -8 -5 16" fill="none" stroke="#cf9c38" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+ <text x="710" y="829" font-family="Arial,sans-serif" font-size="17" font-weight="700" letter-spacing="4" fill="#77766f">HIKARI STUDIO</text>
+ <text x="710" y="861" font-family="Arial,sans-serif" font-size="12" letter-spacing="1" fill="#aaa79d">Expressive, confident, with the light becoming your signature stroke.</text>
+ <text x="80" y="972" font-family="Arial,sans-serif" font-size="12" letter-spacing="1.5" fill="#aaa79d">CONCEPT SKETCHES · NOT FINAL ARTWORK</text>
+</svg>

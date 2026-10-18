@@ -58,7 +58,7 @@ document.documentElement.lang = isSpanish ? 'es-AR' : 'en';
 document.title = isSpanish ? 'HIKARI — Soluciones empresariales potenciadas por IA' : 'HIKARI — AI-powered solutions for businesses';
 document.querySelector('meta[property="og:title"]').content = document.title;
 document.querySelector('meta[name="twitter:title"]').content = document.title;
-document.querySelector('link[rel=canonical]').href = `https://buisnesscard-hazel.vercel.app/${isSpanish ? 'es/' : ''}`;
+document.querySelector('link[rel=canonical]').href = `https://hikari-consulting.vercel.app/${isSpanish ? 'es/' : ''}`;
 document.querySelectorAll('[data-copy]').forEach((element) => {
   const key = element.dataset.copy;
   if (strings[key] !== undefined) element.innerHTML = strings[key];

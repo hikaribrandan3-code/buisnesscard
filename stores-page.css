@@ -56,7 +56,7 @@ body.store-page{margin:0;background:#fbfaf7;color:#171816;font-family:Inter,-app
 .delivery-banner h2{margin:0 0 4px;font-size:36px;line-height:1.1;letter-spacing:-1.8px}.delivery-banner p{max-width:620px;margin:0;color:#878781;font-size:17px;line-height:1.38}
 .delivery-deadline{display:flex;align-items:center;gap:12px;padding-left:22px;border-left:1px solid #ded8ce}.delivery-deadline .benefit-icon{width:61px;height:61px;border-radius:50%;background:white}.delivery-deadline .benefit-icon svg{width:34px;height:34px}.delivery-deadline b{font-size:13px;line-height:1.4}
 .examples{padding:28px 0 18px}.section-heading{display:flex;justify-content:space-between;align-items:baseline;gap:20px;padding:0 4px 14px}.section-heading h2,.payments-heading h2{margin:0;font-size:16px;letter-spacing:2.2px;font-weight:700}.section-heading p,.payments-heading p{margin:0;color:#898a89;font-size:16px}
-.example-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.example-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
 .example-card{overflow:hidden;padding:0 0 13px;border-radius:21px;background:#fff;box-shadow:0 8px 23px #2823180b;text-align:center;transition:transform .18s,box-shadow .18s}
 .example-card:hover{transform:translateY(-3px);box-shadow:0 14px 28px #28231815}.product-art{height:166px;position:relative;display:grid;place-items:center;overflow:hidden}.product-art>svg{position:relative;z-index:1;width:100%;height:100%;fill:#171816;stroke:#171816;stroke-width:2}.clothing-art{background:linear-gradient(135deg,#584b40,#d8c9b5 50%,#473d34)}.clothing-art svg{fill:#171716;stroke:#ece8e0}.clothing-art text{fill:#f7f5ef;stroke:none;font:700 18px Arial,sans-serif}.perfume-art{background:radial-gradient(circle at 35% 55%,#fff9,#fff0 35%),linear-gradient(135deg,#f3ded8,#cfaaa0)}.perfume-art>svg{height:145px;width:150px;fill:url(#bottle-fill);stroke:#a37867}.flower{position:absolute;left:14%;bottom:17px;color:#b56778;font-size:90px;line-height:1;opacity:.7}.shoes-art{background:linear-gradient(135deg,#55534d,#d4d3cc 45%,#77766e)}.shoes-art svg{width:95%;height:140px;fill:#f7f7f3;stroke:#282927;stroke-width:3}.example-card>strong{display:block;padding:11px 9px 0;font-size:18px;letter-spacing:-.3px}.example-card>p{min-height:42px;margin:6px auto 10px;padding:0 12px;color:#858682;font-size:15px;line-height:1.35}
 .example-button{height:43px;margin:0 13px;display:flex;align-items:center;justify-content:center;position:relative;border-radius:999px;background:#111;color:white;font-size:14px}.example-button b{position:absolute;right:19px;font-size:20px;font-weight:400}
@@ -97,7 +97,7 @@ body.store-page{margin:0;background:#fbfaf7;color:#171816;font-family:Inter,-app
 .demo-back svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .demo-title{font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:#6d6d68}
 .demo-close{width:42px;justify-self:end;font-size:28px;line-height:1}
-.demo-switcher{min-height:55px;padding:8px 12px;display:flex;justify-content:center;gap:8px;border-bottom:1px solid #e6e3dc;background:#fbfaf7}
+.demo-switcher{overflow-x:auto;min-height:55px;padding:8px 12px;display:flex;justify-content:center;gap:8px;border-bottom:1px solid #e6e3dc;background:#fbfaf7}
 .demo-switcher button{padding:0 15px;border:1px solid #e7e4dc;border-radius:999px;background:#fff;color:#55564f;font-family:inherit;font-size:12px;font-weight:600;cursor:pointer;white-space:nowrap}
 .demo-switcher button.active{border-color:#191a18;background:#191a18;color:#fff}
 .demo-frame{width:100%;height:100%;min-height:0;flex:1;border:0;background:#fff}
@@ -150,3 +150,6 @@ body.demo-open{overflow:hidden}
 .whatsapp-copy small{color:#bde5c9}
 .whatsapp-copy>span{max-width:38ch}
 @media(max-width:680px){.whatsapp-copy>span{max-width:27ch}}
+
+.store-app-icon--bakery{background:linear-gradient(145deg,#f8e8cf,#eed6b5)}
+.store-app-icon--bakery .store-icon-accent{stroke:#a77b43}

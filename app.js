@@ -17,7 +17,7 @@ const copy = {
     affiliatePrefix: 'I make content with', affiliateLabel: 'AFFILIATE LINK', affiliateDisclosure: 'I may earn a commission if you sign up through my link.',
     close: 'Close', dialogKicker: 'YOUR NEXT STEP, ONLINE',
     dialogTitle: 'One store.<br>More ways to grow.',
-    dialogIntro: 'Explore two example stores I build for local businesses.',
+    dialogIntro: 'Explore four example stores I build for local businesses.',
     demoOne: 'Urban fashion · Product catalog', demoTwo: 'Online store app · Preview', demoThree: 'Online store · Preview', demoAction: 'View store example ↗',
     sellingOptions: 'Online store features',
     paymentStore: 'Online Payment Store',
@@ -43,7 +43,7 @@ const copy = {
     affiliatePrefix: 'Creo contenido con', affiliateLabel: 'ENLACE DE AFILIADO', affiliateDisclosure: 'Podría recibir una comisión si te registrás desde mi enlace.',
     close: 'Cerrar', dialogKicker: 'TU PRÓXIMO PASO, ONLINE',
     dialogTitle: 'Una tienda.<br>Más formas de crecer.',
-    dialogIntro: 'Explorá dos ejemplos de tiendas que construyo para negocios locales.',
+    dialogIntro: 'Explorá cuatro ejemplos de tiendas que construyo para negocios locales.',
     demoOne: 'Moda urbana · Catálogo online', demoTwo: 'App de tienda online · Vista previa', demoThree: 'Tienda online · Vista previa', demoAction: 'Ver tienda de ejemplo ↗',
     sellingOptions: 'Funciones de la tienda online',
     paymentStore: 'Tienda con pagos online',
@@ -58,7 +58,7 @@ document.documentElement.lang = isSpanish ? 'es-AR' : 'en';
 document.title = isSpanish ? 'HIKARI — Soluciones empresariales potenciadas por IA' : 'HIKARI — AI-powered solutions for businesses';
 document.querySelector('meta[property="og:title"]').content = document.title;
 document.querySelector('meta[name="twitter:title"]').content = document.title;
-document.querySelector('link[rel=canonical]').href = `https://hikari-brandan.vercel.app/${isSpanish ? 'es/' : ''}`;
+document.querySelector('link[rel=canonical]').href = `https://buisnesscard-hazel.vercel.app/${isSpanish ? 'es/' : ''}`;
 document.querySelectorAll('[data-copy]').forEach((element) => {
   const key = element.dataset.copy;
   if (strings[key] !== undefined) element.innerHTML = strings[key];
@@ -85,7 +85,7 @@ const inquiryBody = isSpanish
   : 'Hi Hikari,\nBusiness/company:\nWhat we do:\nWhat I’d like to improve/build:\nBiggest problem right now:\nI’d like to talk about possible solutions.';
 document.querySelector('[data-email-card]').href = `mailto:hikaristudioai@gmail.com?subject=${encodeURIComponent(inquirySubject)}&body=${encodeURIComponent(inquiryBody)}`;
 document.querySelector('.footer .primary-cta').href = `https://wa.me/543513668122?text=${encodeURIComponent(whatsappMessage)}`;
-const portfolio = `https://hikari-brandan.vercel.app/${isSpanish ? 'es/' : ''}`;
+const portfolio = `https://personalbrand-one-nu.vercel.app/${isSpanish ? 'es/' : ''}`;
 document.querySelector('.content-card').href = `${portfolio}ugc-for-ai-startups`;
 document.querySelector('.portfolio-card').href = portfolio;
 

@@ -1,11 +1,13 @@
 (() => {
   const demos = {
-    circuito: { title: "Urban Clothing", url: "https://circuito-local.vercel.app/" },
-    perfumeria: { title: "Perfumería", url: "https://tiendaonline2-snowy.vercel.app/" },
-    footlocker: { title: "Sneakers", url: "https://footlocker-xi.vercel.app/" },
+    circuito: { title: "Urban Clothing", url: "https://circuito-local-umber.vercel.app/" },
+    perfumeria: { title: "Perfumería", url: "https://tiendaonline2-three.vercel.app/" },
+    bakery: { title: "Bakery", url: "https://bakery-phi-vert.vercel.app/" },
+    footlocker: { title: "Sneakers", url: "https://footlocker-lemon.vercel.app/" },
   };
   const spanish = document.documentElement.lang.startsWith("es");
   if (spanish) {
+    demos.bakery.title = "Panadería";
     demos.circuito.title = "Ropa urbana";
     demos.footlocker.title = "Zapatillas";
   }
@@ -60,7 +62,7 @@
   back.addEventListener("click", goBack);
   viewer.querySelector(".demo-close").addEventListener("click", goBack);
   window.addEventListener("popstate", () => {
-    const id = location.hash.match(/^#demo-(circuito|perfumeria|footlocker)$/)?.[1];
+    const id = location.hash.match(/^#demo-(circuito|perfumeria|footlocker|bakery)$/)?.[1];
     if (id) showDemo(id);
     else closeViewer({ clearHash: false });
   });
@@ -68,6 +70,6 @@
     if (event.key === "Escape" && !viewer.hidden) goBack();
   });
 
-  const initial = location.hash.match(/^#demo-(circuito|perfumeria|footlocker)$/)?.[1];
+  const initial = location.hash.match(/^#demo-(circuito|perfumeria|footlocker|bakery)$/)?.[1];
   if (initial) showDemo(initial);
 })();

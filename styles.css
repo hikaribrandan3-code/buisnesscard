@@ -57,3 +57,7 @@ h1{font-size:65px;margin-bottom:15px}
 @media(min-width:601px){.card{padding:16px 16px;gap:14px}.featured{padding-top:18px;padding-bottom:18px}}
 @media(max-width:600px){.card{padding:16px 14px;gap:12px}.featured{padding-top:18px;padding-bottom:18px}.tags{margin-top:8px}}
 @media(max-width:380px){.card{padding:15px 12px;gap:9px}.card-icon{width:44px;height:50px}}
+
+/* Keep all six contact shortcuts usable without shrinking the touch targets. */
+.contacts{grid-template-columns:repeat(6,minmax(0,1fr))}
+@media(max-width:380px){.contacts{grid-template-columns:repeat(3,minmax(0,1fr))}}

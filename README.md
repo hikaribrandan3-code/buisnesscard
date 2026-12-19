@@ -31,3 +31,10 @@ The language selector changes the current page route; portfolio links follow the
 The footer includes the Montaj affiliate referral URL and a disclosure in both languages.
 
 The Montaj footer credit uses the supplied referral link, Montaj's colored icon, and an English/Spanish affiliate disclosure. Hikari Studio's H-star mark remains part of the page.
+
+## Collab
+The existing Collab/Colaboraciones card links to /garage/, now a form-only page for car or motorcycle features. It asks for name, Instagram handle, vehicle, availability, and one photo. The site's game and Reels copies are not included; the creator's original videos are unchanged.
+
+Run `npm run dev` and open `http://127.0.0.1:4173/`. Preview does not send email. `npm test` runs the handler tests with a mocked provider.
+
+The serverless endpoint uses a fixed recipient, `hikaristudioai@gmail.com`, with the photo attached. Before enabling live email on Vercel, configure server-only `GARAGE_RESEND_API_KEY`, `GARAGE_FROM` on a verified sending domain, and `GARAGE_ALLOWED_ORIGIN` (exact origin, no trailing slash), and set a deployment-side POST rate limit for `/api/garage-submission`. Verify a real review submission and receipt before launch. No credentials are included.

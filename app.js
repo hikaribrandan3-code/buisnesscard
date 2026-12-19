@@ -2,10 +2,8 @@ const isSpanish = location.pathname === '/es/' || location.pathname.startsWith('
 const copy = {
   en: {
     descriptor: 'AI-powered solutions for businesses.',
-    specialties: 'Software <span>·</span> Apps <span>·</span> Stores <span>·</span> Content <span>·</span> Products',
+    specialties: 'Software <span>·</span> Apps <span>·</span> Content <span>·</span> Products',
     sectionLabel: 'IDEAS, MADE REAL',
-    storesTitle: 'ONLINE STORES', storesSubtitle: 'Your business, online.',
-    storesDescription: 'A mobile-first store that stays open 24/7.',
     businessTitle: 'BUSINESS & AI', businessSubtitle: 'Have an idea or business problem?', businessDescription: 'Automation, custom tools and practical AI.',
     tagAutomation: 'Automation', tagCustomTools: 'Custom Tools', tagConsultation: 'Consultation',
     contentTitle: 'CONTENT CREATION', contentSubtitle: 'On-site photo & video for businesses.',
@@ -13,25 +11,16 @@ const copy = {
     portfolioTitle: 'PORTFOLIO', portfolioSubtitle: 'Apps, products & projects.',
     portfolioDescription: 'See what I design, build and ship.', tagGames: 'Games',
     footerHeadline: 'Business question?<br><strong>Message me.</strong>', whatsappCta: 'MESSAGE ME WITH YOUR QUESTIONS',
-    footerValues: 'Design · Build · Automate · Grow', city: 'Córdoba, Argentina',
+    footerValues: 'Design · Build · Automate · Grow', city: 'Balneário Camboriú, Brazil',
     affiliatePrefix: 'I make content with', affiliateLabel: 'AFFILIATE LINK', affiliateDisclosure: 'I may earn a commission if you sign up through my link.',
-    close: 'Close', dialogKicker: 'YOUR NEXT STEP, ONLINE',
-    dialogTitle: 'One store.<br>More ways to grow.',
-    dialogIntro: 'Explore four example stores I build for local businesses.',
-    demoOne: 'Urban fashion · Product catalog', demoTwo: 'Online store app · Preview', demoThree: 'Online store · Preview', demoAction: 'View store example ↗',
-    sellingOptions: 'Online store features',
-    paymentStore: 'Online Payment Store',
-    paymentStoreDescription: 'A full store with online checkout and payments such as Mercado Pago.',
-    getStore: 'Let’s build my online store', saveContact: 'Save Contact',
-    alt: 'Hikari, digital product builder', description: 'Hikari Studio creates AI-powered solutions for businesses in Córdoba, Argentina.',
-    ogDescription: 'Software · Apps · Stores · Content · Products. AI-powered solutions for businesses in Córdoba, Argentina.'
+    saveContact: 'Save Contact',
+    alt: 'Hikari, digital product builder', description: 'Hikari Studio creates AI-powered solutions for businesses in Balneário Camboriú, Brazil.',
+    ogDescription: 'Software · Apps · Content · Products. AI-powered solutions for businesses in Balneário Camboriú, Brazil.'
   },
   es: {
     descriptor: 'Soluciones para empresas potenciadas por IA.',
-    specialties: 'Software <span>·</span> Apps <span>·</span> Tiendas <span>·</span> Contenido <span>·</span> Productos',
+    specialties: 'Software <span>·</span> Apps <span>·</span> Contenido <span>·</span> Productos',
     sectionLabel: 'IDEAS QUE SE HACEN REALIDAD',
-    storesTitle: 'TIENDAS ONLINE', storesSubtitle: 'Tu negocio, online.',
-    storesDescription: 'Una tienda mobile-first, abierta 24/7.',
     businessTitle: 'NEGOCIOS E IA', businessSubtitle: '¿Tenés una idea o un problema en tu negocio?', businessDescription: 'Automatización, herramientas a medida e IA práctica.',
     tagAutomation: 'Automatización', tagCustomTools: 'Herramientas a medida', tagConsultation: 'Consultoría',
     contentTitle: 'CREACIÓN DE CONTENIDO', contentSubtitle: 'Fotos y videos en tu local.',
@@ -39,18 +28,11 @@ const copy = {
     portfolioTitle: 'PORTAFOLIO', portfolioSubtitle: 'Apps, productos y proyectos.',
     portfolioDescription: 'Mirá lo que diseño, construyo y publico.', tagGames: 'Juegos',
     footerHeadline: '¿Consultas de negocio?<br><strong>Escribime.</strong>', whatsappCta: 'ENVIAME TU CONSULTA',
-    footerValues: 'Diseñar · Construir · Automatizar · Crecer', city: 'Córdoba, Argentina',
+    footerValues: 'Diseñar · Construir · Automatizar · Crecer', city: 'Balneário Camboriú, Brasil',
     affiliatePrefix: 'Creo contenido con', affiliateLabel: 'ENLACE DE AFILIADO', affiliateDisclosure: 'Podría recibir una comisión si te registrás desde mi enlace.',
-    close: 'Cerrar', dialogKicker: 'TU PRÓXIMO PASO, ONLINE',
-    dialogTitle: 'Una tienda.<br>Más formas de crecer.',
-    dialogIntro: 'Explorá cuatro ejemplos de tiendas que construyo para negocios locales.',
-    demoOne: 'Moda urbana · Catálogo online', demoTwo: 'App de tienda online · Vista previa', demoThree: 'Tienda online · Vista previa', demoAction: 'Ver tienda de ejemplo ↗',
-    sellingOptions: 'Funciones de la tienda online',
-    paymentStore: 'Tienda con pagos online',
-    paymentStoreDescription: 'Una tienda con checkout y pagos online, como Mercado Pago.',
-    getStore: 'Quiero mi tienda online', saveContact: 'Guardar contacto',
-    alt: 'Hikari, creador de soluciones digitales', description: 'Hikari Studio crea soluciones para empresas potenciadas por IA en Córdoba, Argentina.',
-    ogDescription: 'Software · Apps · Tiendas · Contenido · Productos. Soluciones para empresas potenciadas por IA en Córdoba, Argentina.'
+    saveContact: 'Guardar contacto',
+    alt: 'Hikari, creador de soluciones digitales', description: 'Hikari Studio crea soluciones para empresas potenciadas por IA en Balneário Camboriú, Brasil.',
+    ogDescription: 'Software · Apps · Contenido · Productos. Soluciones para empresas potenciadas por IA en Balneário Camboriú, Brasil.'
   }
 };
 const strings = copy[isSpanish ? 'es' : 'en'];
@@ -84,7 +66,7 @@ const inquiryBody = isSpanish
   ? 'Hola Hikari,\nNegocio/empresa:\nQué hacemos:\nQué me gustaría mejorar/crear:\nMayor problema actual:\nMe gustaría conversar sobre posibles soluciones.'
   : 'Hi Hikari,\nBusiness/company:\nWhat we do:\nWhat I’d like to improve/build:\nBiggest problem right now:\nI’d like to talk about possible solutions.';
 document.querySelector('[data-email-card]').href = `mailto:hikaristudioai@gmail.com?subject=${encodeURIComponent(inquirySubject)}&body=${encodeURIComponent(inquiryBody)}`;
-document.querySelector('.footer .primary-cta').href = `https://wa.me/543513668122?text=${encodeURIComponent(whatsappMessage)}`;
+document.querySelector('.footer .primary-cta').href = `https://wa.me/5547988782783?text=${encodeURIComponent(whatsappMessage)}`;
 const portfolio = `https://personalbrand-one-nu.vercel.app/${isSpanish ? 'es/' : ''}`;
 document.querySelector('.content-card').href = `${portfolio}ugc-for-ai-startups`;
 document.querySelector('.portfolio-card').href = portfolio;

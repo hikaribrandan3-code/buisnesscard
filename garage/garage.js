@@ -1,71 +1,104 @@
 'use strict';
 
-const STUDIO_EMAIL = 'hikaristudioai@gmail.com';
-const SUBJECT = 'Collab | Quero mostrar meu carro ou moto';
+const STUDIO = 'hikaristudioai@gmail.com';
+const PHOTO_LIMIT = 2 * 1024 * 1024;
+const IMAGE_TYPES = new Set(['image/jpeg','image/png','image/webp']);
+const FIELDS = {
+  feature: [['name','Nome',80],['instagram','Instagram',31],['vehicle','Carro ou moto',100],['city','Cidade',80],['availability','Disponibilidade',140]],
+  business: [['name','Nome',80],['company','Empresa',100],['email','E-mail',180],['city','Cidade',80],['websiteUrl','Site',240],['project','Sobre o projeto',1200]],
+};
 
-function field(value, limit) {
+function line(value, limit) {
   return String(value ?? '').replace(/[\u0000-\u001f\u007f]/g, ' ').trim().slice(0, limit).toWellFormed();
 }
-
-function buildDraft(values) {
-  const body = [
-    'Oi, Hikari! Quero mostrar meu carro ou moto no canal.',
-    '',
-    'Nome: ' + field(values.name, 80),
-    'Instagram: ' + field(values.instagram, 31),
-    'Carro ou moto: ' + field(values.vehicle, 100),
-    'Disponibilidade: ' + field(values.availability, 140),
-    '',
-    'Foto: (anexe aqui antes de enviar)',
-  ].join('\r\n');
-  return {
-    body,
-    href: 'mailto:' + STUDIO_EMAIL + '?subject=' + encodeURIComponent(SUBJECT) + '&body=' + encodeURIComponent(body),
-  };
-}
-
-if (typeof module !== 'undefined' && module.exports) module.exports = { buildDraft };
-
-if (typeof document !== 'undefined') {
-  const form = document.getElementById('garage-form');
-  const actions = document.getElementById('draft-actions');
-  const status = document.getElementById('draft-status');
-  const reopen = document.getElementById('reopen-draft');
-  const copy = document.getElementById('copy-draft');
-  const manual = document.getElementById('manual-draft');
-  const draftText = document.getElementById('draft-text');
-  let draft;
-
-  form.querySelector('[type=submit]').disabled = false;
-
-  form.addEventListener('submit', event => {
-    event.preventDefault();
-    if (!form.reportValidity()) return;
-    draft = buildDraft(Object.fromEntries(new FormData(form)));
-    reopen.href = draft.href;
-    actions.hidden = false;
-    manual.hidden = true;
-    status.textContent = 'Rascunho pronto. No seu e-mail, anexe a foto e toque em Enviar. Se não abrir, copie a mensagem.';
-    window.location.assign(draft.href);
+function buildDraft(kind, values) {
+  const fields=FIELDS[kind];
+  if (!fields) throw new TypeError('Unknown form');
+  const lines=fields.flatMap(([key,label,length])=>{
+    const text=line(values[key],length);
+    return text ? [label+': '+text] : [];
   });
-
-  copy.addEventListener('click', async () => {
-    if (!draft) return;
-    const text = 'Para: ' + STUDIO_EMAIL + '\nAssunto: ' + SUBJECT + '\n\n' + draft.body;
-    try {
-      await navigator.clipboard.writeText(text);
-      status.textContent = 'Mensagem copiada. Cole no seu e-mail e anexe a foto antes de enviar.';
-    } catch {
-      draftText.value = text;
-      manual.hidden = false;
-      draftText.focus();
-      draftText.select();
-      status.textContent = 'Copie o texto abaixo e cole no seu e-mail. Não se esqueça da foto.';
+  const feature=kind==='feature';
+  const subject=feature?'Watch Hikari | Carro ou moto no canal':'Watch Hikari | Pedido de orçamento';
+  const body=['Oi, Hikari!','',...lines,...(feature?['','Se tiver uma foto, anexe antes de enviar.']:[])].join('\r\n');
+  return {subject,body,href:'mailto:'+STUDIO+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body)};
+}
+function photoProblem(file) {
+  if (!file) return '';
+  return IMAGE_TYPES.has(file.type)&&file.size>0&&file.size<=PHOTO_LIMIT?'':'Escolha uma foto JPG, PNG ou WebP de até 2 MB.';
+}
+function setupForm(form) {
+  const kind=form.dataset.kind;
+  const button=form.querySelector('button[type=submit]');
+  const feedback=form.querySelector('.feedback');
+  const draft=form.querySelector('[data-draft]');
+  const photo=form.elements.namedItem('photo');
+  const preview=form.querySelector('.photo-preview');
+  let requestId, photoURL, busy=false;
+  button.disabled=false;
+  function status(message,error=false){
+    feedback.hidden=false; feedback.dataset.error=String(error); feedback.textContent=message;
+  }
+  function clearMessage(){
+    feedback.hidden=true;
+    draft.hidden=true;
+    draft.removeAttribute('href');
+  }
+  function renderPhoto(){
+    if(!photo)return;
+    if(photoURL)URL.revokeObjectURL(photoURL);
+    photoURL=undefined;
+    const file=photo.files[0];
+    photo.setCustomValidity(photoProblem(file));
+    preview.hidden=!file||!photo.validity.valid;
+    const img=preview.querySelector('img');
+    if(preview.hidden){img.removeAttribute('src');return;}
+    photoURL=URL.createObjectURL(file);
+    img.src=photoURL;
+    preview.querySelector('span').textContent=file.name;
+  }
+  form.addEventListener('input',()=>{requestId=undefined; clearMessage();});
+  if(photo){
+    photo.addEventListener('change',()=>{requestId=undefined;clearMessage();renderPhoto();photo.reportValidity();});
+    preview.querySelector('[data-remove-photo]').addEventListener('click',()=>{
+      photo.value=''; requestId=undefined; clearMessage(); renderPhoto(); photo.focus();
+    });
+  }
+  form.addEventListener('submit',async event=>{
+    event.preventDefault();
+    if(busy||!form.reportValidity())return;
+    clearMessage();
+    const packet=new FormData(form);
+    const fields=Object.fromEntries(packet);
+    requestId ||= crypto.randomUUID();
+    busy=true;button.disabled=true;form.setAttribute('aria-busy','true');
+    const locked=[...form.querySelectorAll('input:not(:disabled),textarea:not(:disabled),[data-remove-photo]:not(:disabled)')];
+    locked.forEach(input=>{input.disabled=true;});
+    status('Enviando…');
+    try{
+      const response=await fetch(form.action,{
+        method:'POST',body:packet,headers:{'X-Garage-Request':requestId},signal:AbortSignal.timeout(17000)
+      });
+      const result=await response.json().catch(()=>null);
+      if(response.ok&&result?.ok===true){
+        form.reset();requestId=undefined;renderPhoto();status('Mensagem enviada. Obrigado!');return;
+      }
+      if(result?.code==='gmail_unconfigured'||response.status===404||response.status===405){
+        status(kind==='feature'
+          ? 'O envio direto ainda não foi ativado. Se quiser enviar agora, abra o e-mail preenchido e anexe a foto por lá.'
+          : 'O envio direto ainda não foi ativado. Se quiser enviar agora, abra o e-mail preenchido.',true);
+        draft.href=buildDraft(kind,fields).href;
+        draft.hidden=false;
+        return;
+      }
+      status(result?.message || 'Não foi possível confirmar o envio. Confira os campos e tente novamente.',true);
+    }catch{
+      status('Não foi possível confirmar o envio. Seus dados continuam aqui para tentar novamente.',true);
+    }finally{
+      busy=false;button.disabled=false;locked.forEach(input=>{input.disabled=false;});form.removeAttribute('aria-busy');
     }
   });
-
-  form.addEventListener('input', () => {
-    actions.hidden = true;
-    draft = undefined;
-  });
 }
+
+if (typeof module!=='undefined'&&module.exports) module.exports={buildDraft,photoProblem};
+if (typeof document!=='undefined')document.querySelectorAll('.garage-form').forEach(setupForm);

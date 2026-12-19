@@ -1,0 +1,11 @@
+# Turn on direct Gmail submissions
+There is no paid provider. The owner runs this mail-only script using the existing Studio Gmail account. It cannot read inbox messages.
+
+1. While signed in as the Studio Gmail owner, create a standalone Google Apps Script project. Replace its code with `Code.gs`. In Project Settings, enable the manifest file and copy `appsscript.json`.
+2. Generate a fresh 32-byte random secret (a 64-character hex value, such as from `openssl rand -hex 32`). Set `GARAGE_APPS_SCRIPT_SECRET` in the script's Project Settings → Script properties. Never paste it into chat, the page, a URL, or a commit.
+3. Deploy → New deployment → Web app. Execute as **Me** and allow access to **Anyone** (including anonymous). Authorize the MailApp scope in the Google consent UI. Copy the deployment's `https://script.google.com/macros/s/.../exec` URL, not a `/dev` test URL. Anonymous visitors cannot send anything through the script without a valid server-side signature.
+4. In the existing Vercel project's **Preview** environment, set `GARAGE_APPS_SCRIPT_URL` to that URL and `GARAGE_APPS_SCRIPT_SECRET` to the same secret, then redeploy. Use sensitive variables. Do not set Production or merge until the preview has been reviewed.
+5. Submit one labeled test in each type on the deployment: feature with a small JPEG, business with text. Confirm both reach the Studio inbox and the image arrives as an attachment. Retry the same request ID to verify one delivery. Remove or archive test messages after verification, if wanted.
+6. Once approved, set Production's variables too (reuse or create a distinct deployment/secret) before publishing. Revoke the Apps Script deployment or rotate its secret if it is ever exposed.
+
+The site refuses to report success if its mail backend is unconfigured or fails to confirm delivery. The server sends only to the fixed Studio inbox. It limits attachments to one JPEG/PNG/WebP up to 2 MiB, limits repeated sends on each Vercel instance, and the Apps Script takes a shared lock and records random request IDs to cap delivery at 60 emails in a rolling 24 hours and reduce duplicate mail from retries. Never use this for confidential documents. There is no public image hosting or persistent photo storage in the app; a submitted image is attached to the inbox message.

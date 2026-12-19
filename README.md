@@ -37,3 +37,12 @@ The Montaj footer credit uses the supplied referral link, Montaj's colored icon,
 The Collab/Colaboraciones card links to `/garage/`. The form composes a message to `hikaristudioai@gmail.com` with name, Instagram, vehicle, and availability. Visitors attach the photo in their email app and send it themselves. If they have no default email app, the page lets them copy the prepared message. The website does not transmit or store submitted data, and no email service or environment secrets are needed.
 
 Run `npm run dev` and open `http://127.0.0.1:4173/`. Run `npm test` to verify recipient, subject, encoding, and character limits.
+
+
+## Garage premium preview branch
+
+Only `/garage/` and its separately named inquiry function change. The public homepage, portfolio link, existing store pages and contact card stay as they are on main.
+
+- The mobile Garage separates creator features from business inquiries. The media are original frames from Watch Hikari's published [911](https://www.instagram.com/watchhikari/reel/DhG-AFgtU_c/), [Karmann Ghia](https://www.instagram.com/watchhikari/reel/DhGIIbQR9vY/) and [shop](https://www.instagram.com/watchhikari/reel/DhF-7cQRj7w/) edits. The 1.8M figure is rounded from 1,795,981 Instagram views in the 30-day window checked on 2026-12-19, not a live counter.
+- Test with `npm test`. For direct delivery, use the one-time [send-only Gmail setup](ops/apps-script/README.md) and set its environment variables on Preview first. Without configuration the site displays a draft-email fallback, never a false success. No assets, OAuth tokens, or secrets should be uploaded by visitors to a public folder.
+- Deploy the preview branch for review; do not merge into main until the owner approves and real inbox receipt is verified.
